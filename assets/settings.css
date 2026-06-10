@@ -1,0 +1,172 @@
+/* Pagetester PRO — Settings Page */
+
+.pt-pro-settings h1 {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-size: 24px;
+	font-weight: 600;
+}
+
+.pt-pro-settings h1 .dashicons {
+	font-size: 28px;
+	width: 28px;
+	height: 28px;
+	color: #3858e9;
+}
+
+.pt-pro-version {
+	color: #888;
+	margin-top: -8px;
+	font-size: 13px;
+}
+
+.pt-pro-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 24px 28px;
+	margin-top: 16px;
+	max-width: 680px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.pt-pro-card h2 {
+	margin: 0 0 20px;
+	font-size: 16px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.pt-pro-card h3 {
+	margin: 0 0 12px;
+	font-size: 14px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+/* Field */
+.pt-pro-field {
+	margin-bottom: 20px;
+}
+
+.pt-pro-field label {
+	display: block;
+	font-weight: 500;
+	margin-bottom: 6px;
+	font-size: 13px;
+	color: #1d2327;
+}
+
+.pt-pro-input-row {
+	display: flex;
+	gap: 8px;
+}
+
+.pt-pro-input-row input[type="text"] {
+	flex: 1;
+	padding: 8px 12px;
+	font-size: 14px;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	font-family: monospace;
+}
+
+.pt-pro-input-row input[type="text"]:focus {
+	border-color: #3858e9;
+	box-shadow: 0 0 0 1px #3858e9;
+	outline: none;
+}
+
+/* Status */
+.pt-pro-status-row {
+	display: flex;
+	gap: 32px;
+	flex-wrap: wrap;
+	margin-bottom: 20px;
+	padding: 14px 16px;
+	background: #f6f7f7;
+	border-radius: 6px;
+}
+
+.pt-pro-label {
+	font-size: 13px;
+	color: #646970;
+	margin-right: 6px;
+}
+
+.pt-pro-badge {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 12px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.6;
+}
+
+.pt-pro-badge.status-connected {
+	background: #d4edda;
+	color: #155724;
+}
+
+.pt-pro-badge.status-invalid {
+	background: #f8d7da;
+	color: #721c24;
+}
+
+.pt-pro-badge.status-unconfigured {
+	background: #e9ecef;
+	color: #495057;
+}
+
+#pt-pro-last-sync-value {
+	font-size: 13px;
+	color: #1d2327;
+	font-weight: 500;
+}
+
+/* Actions */
+.pt-pro-actions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.pt-pro-actions .button .dashicons {
+	font-size: 16px;
+	width: 16px;
+	height: 16px;
+	vertical-align: middle;
+	margin-right: 2px;
+	margin-top: -2px;
+}
+
+.pt-pro-feedback {
+	font-size: 13px;
+	font-weight: 500;
+}
+
+.pt-pro-feedback.success {
+	color: #155724;
+}
+
+.pt-pro-feedback.error {
+	color: #721c24;
+}
+
+/* Info card */
+.pt-pro-info {
+	background: #f0f4ff;
+	border-color: #c7d2fe;
+}
+
+.pt-pro-info ul {
+	margin: 0;
+	padding-left: 18px;
+}
+
+.pt-pro-info li {
+	font-size: 13px;
+	color: #3b4a68;
+	line-height: 1.7;
+}
