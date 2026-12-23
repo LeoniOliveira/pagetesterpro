@@ -190,7 +190,8 @@ class PT_PRO_Redirects {
 	}
 
 	/**
-	 * Round-Robin: strict sequential distribution based on stored index.
+	 * Round-Robin: sequential distribution that honours the configured weights.
+	 * With equal weights the order is the same as before: A, B, A, B.
 	 * Uses a WP option to store per-rule indexes since we no longer write to a rules DB table.
 	 */
 	private function get_round_robin_destination( $rule, $destinations ) {
@@ -206,8 +207,8 @@ class PT_PRO_Redirects {
 		$current_index = isset( $indexes[ $rule_id ] ) ? intval( $indexes[ $rule_id ] ) : 0;
 
 		// The current_index points to the NEXT destination to serve
-		$dest_index = $current_index % $total;
-		$next_index = ( $current_index + 1 ) % $total;
+		list( $dest_index, $cycle ) = $this->get_weighted_rotation( $destinations, $current_index );
+		$next_index = ( $current_index + 1 ) % $cycle;
 
 		// Update the index in options for the next request
 		$indexes[ $rule_id ] = $next_index;
@@ -220,6 +221,77 @@ class PT_PRO_Redirects {
 		}
 
 		return $url;
+	}
+
+	/**
+	 * Smooth weighted rotation: 70/30 serves exactly 7 and 3 out of every 10 visits, interleaved.
+	 * Without any positive weight, falls back to the plain rotation.
+	 *
+	 * @return array Destination index for this visit and the length of the full cycle.
+	 */
+	private function get_weighted_rotation( $destinations, $counter ) {
+		$count   = count( $destinations );
+		$counter = max( 0, (int) $counter );
+		$raw     = array();
+		$whole   = true;
+
+		foreach ( array_values( $destinations ) as $dest ) {
+			$weight = isset( $dest['weight'] ) && is_numeric( $dest['weight'] ) ? (float) $dest['weight'] : 0.0;
+			$weight = is_finite( $weight ) && $weight > 0 ? $weight : 0.0;
+			$whole  = $whole && floor( $weight ) === $weight;
+			$raw[]  = $weight;
+		}
+
+		$sum = array_sum( $raw );
+		if ( $sum <= 0 || ! is_finite( $sum ) ) {
+			return array( $counter % $count, $count );
+		}
+
+		// Fractional or very large weights become parts per thousand, so the cycle stays short.
+		$weights = array();
+		$divisor = 0;
+		foreach ( $raw as $weight ) {
+			if ( $whole && $sum <= 1000 ) {
+				$unit = (int) $weight;
+			} else {
+				$unit = $weight > 0 ? max( 1, (int) round( $weight / $sum * 1000 ) ) : 0;
+			}
+			$weights[] = $unit;
+
+			$a = $divisor;
+			$b = $unit;
+			while ( $b ) {
+				$rest = $a % $b;
+				$a    = $b;
+				$b    = $rest;
+			}
+			$divisor = $a;
+		}
+
+		foreach ( $weights as $index => $unit ) {
+			$weights[ $index ] = intdiv( $unit, $divisor );
+		}
+
+		$cycle   = array_sum( $weights );
+		$current = array_fill( 0, $count, 0 );
+		$chosen  = 0;
+		$last    = $counter % $cycle;
+
+		for ( $step = 0; $step <= $last; $step++ ) {
+			$chosen = -1;
+			foreach ( $weights as $index => $unit ) {
+				if ( ! $unit ) {
+					continue;
+				}
+				$current[ $index ] += $unit;
+				if ( $chosen < 0 || $current[ $index ] > $current[ $chosen ] ) {
+					$chosen = $index;
+				}
+			}
+			$current[ $chosen ] -= $cycle;
+		}
+
+		return array( $chosen, $cycle );
 	}
 
 	private function do_redirect( $rule, $dest_url, $accessed_url ) {

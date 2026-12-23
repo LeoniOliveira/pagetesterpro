@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Pagetester PRO
  * Description: Cliente SaaS para redirecionamentos A/B split URL. Sincroniza regras via API e distribui tráfego com base nos pesos configurados.
- * Version:     2.1.0
+ * Version:     2.1.1
  * Author:      Leoni Oliveira
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PT_PRO_VERSION', '2.1.0' );
+define( 'PT_PRO_VERSION', '2.1.1' );
 define( 'PT_PRO_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PT_PRO_URL', plugin_dir_url( __FILE__ ) );
 define( 'PT_PRO_API_URL', 'https://snnljiykkuwbbcduuvll.supabase.co/functions/v1/get-rules' );
